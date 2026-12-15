@@ -139,13 +139,13 @@ footer .marca{margin-bottom:12px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="marca" href="#"><img src="img/logo-cp.png" alt="Carol Paiva · Lash Designer" style="height:42px"></a><a class="btn sm" href="#agendar">Agendar</a></div></header>
+<header><div class="wrap"><a class="marca" href="#"><img src="img/logo-cp.png" alt="Carol Paiva · Lash Designer" style="height:42px"></a><a class="btn sm" href="https://wa.me/5537998361528?text=Ol%C3%A1%2C%20Carol%21%20Vim%20pelo%20seu%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar</a></div></header>
 
 <div class="hero"><div class="bg"></div><div class="wrap">
   <div class="eyebrow">Cílios · Sobrancelhas · Laser</div>
   <h1>Seu momento de <i class="ouro">cuidado</i> começa aqui</h1>
-  <p>Escolha o procedimento, veja os horários livres e agende na hora. A confirmação chega no seu WhatsApp.</p>
-  <a class="btn" href="#agendar">Agendar meu horário</a>
+  <p>Escolha o procedimento e chame no WhatsApp: eu mesma combino o melhor horário com você.</p>
+  <a class="btn" href="https://wa.me/5537998361528?text=Ol%C3%A1%2C%20Carol%21%20Vim%20pelo%20seu%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
 </div></div>
 
 <section id="sobre" style="padding-top:30px"><div class="wrap">
@@ -162,25 +162,6 @@ footer .marca{margin-bottom:12px}
   <div class="svcs" id="svcs"></div>
 </div></section>
 
-<section id="agendar" style="padding-top:10px"><div class="wrap">
-  <div class="tit"><div class="eyebrow">Agendamento</div><h2>Escolha o seu <i class="ouro">horário</i></h2></div>
-  <div class="agenda">
-    <label class="t">Procedimento</label>
-    <div class="chips" id="chips"><span class="vazio">Carregando…</span></div>
-    <label class="t">Dia</label>
-    <div class="dias" id="dias"></div>
-    <label class="t">Horários livres</label>
-    <div class="horas" id="horas"><p class="vazio">Escolha o procedimento pra ver os horários livres.</p></div>
-    <label class="t" for="nome">Seu nome</label>
-    <input type="text" id="nome" placeholder="Como você se chama?" autocomplete="name">
-    <label class="t" for="tel">Seu WhatsApp (com DDD)</label>
-    <input type="tel" id="tel" placeholder="(37) 9 9999-9999" autocomplete="tel">
-    <div class="avx" id="avx"></div>
-    <div class="total"><span>Valor</span><span id="tot">R$ 0</span></div>
-    <button class="btn ouro-bg" id="conf" type="button">Agendar meu horário</button>
-    <div class="ok" id="ok"></div>
-  </div>
-</div></section>
 
 <section style="padding-top:10px"><div class="wrap">
   <div class="tit"><div class="eyebrow">Resultados</div><h2>Olhares <i class="ouro">que encantam</i></h2></div>
@@ -194,21 +175,20 @@ footer .marca{margin-bottom:12px}
 </div></section>
 
 <footer><div class="marca"><img src="img/logo-cp.png" alt="Carol Paiva · Lash Designer" style="width:160px;margin:0 auto 6px"><span class="sub">Lash Designer · Formiga/MG</span></div></footer>
-<a class="btn flut esc" id="flut" href="#agendar">Agendar</a>
+<a class="btn flut esc" id="flut" href="https://wa.me/5537998361528?text=Ol%C3%A1%2C%20Carol%21%20Vim%20pelo%20seu%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar</a>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-/* Catálogo e agendamento ligados à agenda: preços e serviços vêm da agenda; mostra só horário livre; o pedido vira agendamento e a confirmação chega no WhatsApp */
+/* Catálogo ligado à agenda (serviços e preços vêm da agenda). Agendar abre o WhatsApp da Carol: ela combina o horário com a cliente (pedido da Carol, 13/12/2026). */
 firebase.initializeApp({"apiKey":"AIzaSyAVwRySBJaqPDVbfAmdjCRgmUenRzPm260","authDomain":"carol-paiva-agenda.firebaseapp.com","projectId":"carol-paiva-agenda","storageBucket":"carol-paiva-agenda.firebasestorage.app","messagingSenderId":"399059346626","appId":"1:399059346626:web:97982ac5b0ada51fee875b"});
-var db=firebase.firestore(),CAT={servicos:[],profissionais:[],expediente:{ini:'08:00',fim:'18:00',passo:30,dias:[1,2,3,4,5,6]}},OC={},sv=null,dsel=null,hsel=null,meus=[];
+var db=firebase.firestore(),CAT={servicos:[],expediente:{}};
 var $=function(i){return document.getElementById(i)};
-function toMin(h){var p=String(h||'0:0').split(':');return (+p[0])*60+(+p[1]||0)}
-function toH(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var WA='https://wa.me/5537998361528?text=';
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function dur(m){m=Number(m)||0;var h=Math.floor(m/60),r=m%60;return h?(h+'h'+(r?String(r).padStart(2,'0'):'')):(r+' min')}
 function preco(v){return v==null?'Consultar':(Number(v)===0?'Grátis':'R$ '+v)}
+function nomeCurto(n){return n.replace(/^Combo (\S+) \((.*)\)$/,'Combo $1').replace(/ \(.*\)$/,'')}
 var CARD={
   's-vbr':{img:'img/cilios.jpg',tag:'Extensão de cílios',d:'Volume natural e leve, com manutenção a cada 15 a 20 dias.'},
   's-vin':{img:'img/olhar1.jpg',tag:'Extensão de cílios',d:'Mais volume e um olhar marcante.'},
@@ -220,42 +200,15 @@ var CARD={
   's-laser':{img:'img/laser.jpg',tag:'Remoção a laser',d:'Sessão de remoção de tatuagem e pigmentação de sobrancelhas.'}
 };
 var ORDEM=['s-vbr','s-vin','s-fox','s-manut','s-design','s-browlam','s-laser-av','s-laser'];
-async function carrega(){var c=await db.doc('publico/catalogo').get();if(c.exists)CAT=c.data();var a=await db.doc('publico/agenda').get();OC=a.exists?(a.data().ocupados||{}):{}}
-function janelas(data){var ex=CAT.expediente||{},dw=new Date(data+'T12:00:00').getDay();if(ex.janelas&&ex.janelas[dw])return ex.janelas[dw];if(ex.janelas)return [];return (ex.dias||[]).indexOf(dw)>=0?[[ex.ini,ex.fim]]:[]}
-function extra(data){var ex=CAT.expediente||{},a=ex.acrescimo;if(!a||!a.valor)return 0;var dw=new Date(data+'T12:00:00').getDay();return ((a.domingo&&dw===0)||(a.feriado&&(ex.feriados||[]).indexOf(data)>=0))?Number(a.valor):0}
-function ehFeriado(data){return ((CAT.expediente||{}).feriados||[]).indexOf(data)>=0}
-function total(){var t=$('tot'),av=$('avx');if(!sv){t.textContent='R$ 0';av.style.display='none';return}var x=dsel?extra(dsel.dataset.data):0;t.textContent=sv.preco==null?'Consultar':'R$ '+(Number(sv.preco)+x);if(x){av.style.display='block';av.textContent=(ehFeriado(dsel.dataset.data)?'Feriado':'Domingo')+': o atendimento tem acréscimo de R$ '+x+'.'}else av.style.display='none'}
-function profsDe(s){return (s.profs&&s.profs.length)?s.profs:[s.profId]}
-function ocupado(data,profs,ini,fim){var l=(OC[data]||[]).concat(meus.filter(function(x){return x.split('|')[3]===data}));return l.some(function(x){var p=x.split('|');return (!p[0]||profs.indexOf(p[0])>=0)&&ini<+p[2]&&fim>+p[1]})}
-function nomeCurto(n){return n.replace(/^Combo (\S+) \((.*)\)$/,'Combo $1').replace(/ \(.*\)$/,'')}
-function cartoes(){var el=$('svcs');el.innerHTML='';var ls=CAT.servicos.slice().sort(function(a,b){var ia=a.combo?99:ORDEM.indexOf(a.id),ib=b.combo?99:ORDEM.indexOf(b.id);return (ia<0?50:ia)-(ib<0?50:ib)});
+async function carrega(){var c=await db.doc('publico/catalogo').get();if(c.exists)CAT=c.data()}
+function linkWa(s){return WA+encodeURIComponent('Olá, Carol! Vim pelo seu site e quero agendar: '+nomeCurto(s.nome)+'. Qual horário você tem disponível?')}
+function cartoes(){var el=$('svcs');el.innerHTML='';if(!CAT.servicos||!CAT.servicos.length){el.innerHTML='<p class="vazio">Não deu pra carregar agora. Atualize a página.</p>';return}var ls=CAT.servicos.slice().sort(function(a,b){var ia=a.combo?99:ORDEM.indexOf(a.id),ib=b.combo?99:ORDEM.indexOf(b.id);return (ia<0?50:ia)-(ib<0?50:ib)});
   ls.forEach(function(s){var c=CARD[s.id]||{d:''};var det=s.combo?(s.nome.match(/\((.*)\)/)||[])[1]:'';
     el.insertAdjacentHTML('beforeend','<div class="svc">'+(c.img?'<div class="img"><img src="'+c.img+'" alt="'+esc(s.nome)+'"><span class="tag">'+esc(c.tag)+'</span></div>':'')+'<div class="in"><h3>'+esc(nomeCurto(s.nome))+'</h3><div class="d">'+esc(det?det+'. '+c.d:c.d)+'</div>'+(c.aviso?'<div class="aviso">'+c.aviso+'</div>':'')+
-      '<div class="lin2"><div class="p">'+preco(s.preco)+'<small>'+dur(s.duracao)+'</small></div><button class="btn sm" type="button" data-ag="'+esc(s.id)+'">Agendar</button></div></div></div>')});
-  el.querySelectorAll('[data-ag]').forEach(function(b){b.onclick=function(){escolhe(b.dataset.ag)}})}
-function escolhe(id){var i=-1;CAT.servicos.forEach(function(s,k){if(s.id===id)i=k});var r=$('s'+i);if(r){r.checked=true;$('chips').onchange()}$('agendar').scrollIntoView({behavior:'smooth'})}
-function chips(){var el=$('chips');el.innerHTML='';if(!CAT.servicos.length){el.innerHTML='<span class="vazio">Não deu pra carregar agora. Atualize a página.</span>';return}
-  var add=function(t,ls){if(!ls.length)return;if(t)el.insertAdjacentHTML('beforeend','<span class="grp">'+t+'</span>');ls.forEach(function(s){var i=CAT.servicos.indexOf(s);el.insertAdjacentHTML('beforeend','<input type="radio" name="sv" id="s'+i+'" value="'+i+'"><label for="s'+i+'">'+esc(nomeCurto(s.nome))+'</label>')})};
-  add('',CAT.servicos.filter(function(s){return !s.combo}));add('Combos',CAT.servicos.filter(function(s){return s.combo}));
-  el.onchange=function(){var c=el.querySelector('input:checked');sv=c?CAT.servicos[c.value]:null;total();horas()}}
-function dias(){var el=$('dias');el.innerHTML='';var DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],d=new Date(),k=0,n=0;while(k<10&&n<40){d.setDate(d.getDate()+1);n++;if(!janelas(ymd(d)).length)continue;var b=document.createElement('button');b.type='button';b.innerHTML=DS[d.getDay()]+'<b>'+d.getDate()+'</b>'+(extra(ymd(d))?'<i class="mais">+R$ '+extra(ymd(d))+'</i>':'');b.dataset.data=ymd(d);b.onclick=function(){el.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});this.classList.add('on');dsel=this;total();horas()};el.appendChild(b);k++}if(el.firstChild)el.firstChild.click()}
-function horas(){var el=$('horas');el.innerHTML='';hsel=null;if(!sv){el.innerHTML='<p class="vazio">Escolha o procedimento pra ver os horários livres.</p>';return}if(!dsel)return;var ps=(CAT.expediente||{}).passo||30,du=Number(sv.duracao)||60,L=[];janelas(dsel.dataset.data).forEach(function(j){for(var t=toMin(j[0]);t+du<=toMin(j[1]);t+=ps){if(!ocupado(dsel.dataset.data,profsDe(sv),t,t+du))L.push(toH(t))}})
-  if(!L.length){el.innerHTML='<p class="vazio">Esse dia está cheio. Escolha outro dia.</p>';return}L.forEach(function(h){var b=document.createElement('button');b.type='button';b.textContent=h;b.onclick=function(){el.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});this.classList.add('on');hsel=h};el.appendChild(b)})}
-$('conf').onclick=async function(){var o=$('ok'),btn=this,nome=$('nome').value.trim(),tel=$('tel').value.trim(),nv='',f=[];
-  if(!sv)f.push('o procedimento');if(!hsel)f.push('o horário');if(nome.length<2)f.push('o seu nome');if(tel.replace(/\D/g,'').length<10)f.push('o seu WhatsApp com DDD');
-  o.style.display='block';if(f.length){o.textContent='Falta '+f.join(', ')+'.';return}
-  btn.disabled=true;o.textContent='Agendando…';
-  try{await carrega();var data=dsel.dataset.data,du=Number(sv.duracao)||60,ini=toMin(hsel);
-    if(ocupado(data,profsDe(sv),ini,ini+du)){btn.disabled=false;o.textContent='Esse horário acabou de ser ocupado. Escolha outro, por favor.';horas();return}
-    await db.collection('pedidos_site').add({nome:nome.slice(0,60),telefone:tel.slice(0,20),servicoId:sv.id,servicoNome:sv.nome,profId:sv.profId,data:data,hora:hsel,duracao:du,nascimento:nv,acrescimo:extra(data),status:'novo',criadoEm:new Date().toISOString()});
-    profsDe(sv).forEach(function(p){meus.push(p+'|'+ini+'|'+(ini+du)+'|'+data)});
-    var dia=dsel.textContent.replace(/(\D+)(\d+)/,'$1 $2');
-    o.innerHTML='Prontinho, '+esc(nome.split(' ')[0])+'! 💗<br>Seu horário de <b>'+esc(sv.nome.replace(/ \(.*\)$/,''))+'</b> ficou para <b>'+esc(dia)+', às '+hsel+'</b>'+(extra(data)?' (com acréscimo de R$ '+extra(data)+')':'')+'.<br>Em alguns minutos chega a confirmação no seu WhatsApp.';
-    horas()}catch(e){console.error(e);o.textContent='Não deu pra agendar agora. Tente de novo em instantes.'}
-  btn.disabled=false};
-/* botão flutuante só aparece fora do topo e fora do agendamento */
-(function(){var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.className||e.target.id]=e.isIntersecting});$('flut').classList.toggle('esc',!!(vis.hero||vis.agendar))},{threshold:.15});io.observe(document.querySelector('.hero'));io.observe($('agendar'))})();
-(async function(){try{await carrega()}catch(e){console.error(e)}cartoes();chips();dias();horarioTxt()})();
+      '<div class="lin2"><div class="p">'+preco(s.preco)+'<small>'+dur(s.duracao)+'</small></div><a class="btn sm" href="'+linkWa(s)+'" target="_blank" rel="noopener">Agendar</a></div></div></div>')})}
+/* botão flutuante só aparece fora do topo */
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){$('flut').classList.toggle('esc',e.isIntersecting)})},{threshold:.15});io.observe(document.querySelector('.hero'))})();
+(async function(){try{await carrega()}catch(e){console.error(e)}cartoes();horarioTxt()})();
 function horarioTxt(){var ex=CAT.expediente||{},j=ex.janelas||{},N=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],L=[];[1,2,3,4,5,6,0].forEach(function(d){if(j[d]&&j[d].length)L.push(N[d]+': '+j[d].map(function(x){return x[0].replace(':00','h')+' às '+x[1].replace(':00','h')}).join(' e '))});if(L.length)document.getElementById('horTxt').innerHTML=L.join('<br>')}
 </script>
 </body>
